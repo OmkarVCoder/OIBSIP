@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Digital Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+      color: #333;
+      padding: 2rem;
+      line-height: 1.6;
+      transition: background 0.5s ease, color 0.5s ease;
+      font-size: 16px;
+    }
+
+    body.light-mode {
+      background: #ffffff;
+      color: #1a202c;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #7f8c8d;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1.5rem 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #2980b9;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #1c3d5a;
+      text-shadow: none;
+    }
+
+    .profile-container {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #2980b9;
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+
+    .profile-container:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(41, 128, 185, 0.5);
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .toggle-theme {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: #2980b9;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .toggle-theme:hover {
+      background: #1c3d5a;
+    }
+
+    section {
+      margin: 3rem 0;
+      padding: 2rem;
+      background: #ffffff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    body.light-mode section {
+      background: #f9fafb;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      border-bottom: 2px solid #2980b9;
+      display: inline-block;
+      color: #2980b9;
+    }
+
+    .projects, .contact-info, .skills-list, .education-list, .interests, .experience-list, .projects-container {
+      display: grid;
+      gap: 1rem;
+    }
+    
+    .certifications-table, .gallery-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    .certifications-table th, 
+    .gallery-table th {
+      background-color: rgba(41, 128, 185, 0.2);
+      padding: 0.75rem;
+      text-align: left;
+      color: #2980b9;
+    }
+
+    .certifications-table td, 
+    .gallery-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid #e1e8f0;
+      vertical-align: middle;
+      color: #34495e;
+    }
+
+    .certifications-table img,
+    .gallery-table img {
+      max-width: 100px;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .certifications-table tr:hover,
+    .gallery-table tr:hover {
+      background-color: rgba(41, 128, 185, 0.1);
+    }
+
+    .project, .skill, .education, .interest, .experience-item, .certification, .project-card {
+      background: #ecf0f1;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+      color: #2c3e50;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(41, 128, 185, 0.3);
+    }
+
+    .project-tech {
+      display: flex;
+      gap: 0.5rem;
+      margin: 0.5rem 0;
+    }
+
+    .tech-tag {
+      background: rgba(41, 128, 185, 0.2);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.8rem;
+      color: #2980b9;
+    }
+
+    body.light-mode .project, 
+    body.light-mode .skill, 
+    body.light-mode .education, 
+    body.light-mode .interest,
+    body.light-mode .experience-item,
+    body.light-mode .certification {
+      background: #fff;
+      color: #2c3e50;
+    }
+
+    .project h3, .skill h3, .education h3, .interest h3, .experience-item h3, .certification h3 {
+      color: #2980b9;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      color: #7f8c8d;
+    }
+
+    .resume-download {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .resume-download a {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: #2980b9;
+      color: white;
+      text-decoration: none;
+      border-radius: 0.5rem;
+      transition: background 0.3s;
+    }
+
+    .resume-download a:hover {
+      background: #1c3d5a;
+    }
+
+    /* New styles for interests section */
+    .interests {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .interest {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      color: #2c3e50;
+    }
+
+    .interest:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .interest-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #2980b9;
+    }
+
+    /* New styles for skills section */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .skill-card {
+      background: #ecf0f1;
+      padding: 1.5rem;
+      border-radius: 0.8rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      color: #2c3e50;
+    }
+
+    body.light-mode .skill-card {
+      background: #fff;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(41, 128, 185, 0.3);
+    }
+
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #2980b9;
+    }
+
+    .skill-card h3 {
+      color: #2980b9;
+      margin: 0.5rem 0;
+    }
+
+    .skill-card p {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+
+    button.read-more {
+      background: #2980b9;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 1.5rem;
+    }
+
+    /* Animation styles */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    section:nth-child(1) { animation-delay: 0.1s; }
+    section:nth-child(2) { animation-delay: 0.2s; }
+    section:nth-child(3) { animation-delay: 0.3s; }
+    section:nth-child(4) { animation-delay: 0.4s; }
+    section:nth-child(5) { animation-delay: 0.5s; }
+    section:nth-child(6) { animation-delay: 0.6s; }
+    section:nth-child(7) { animation-delay: 0.7s; }
+  </style>
+  <style>
+    /* Hover effect to scale images */
+    img {
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    img:hover {
+      transform: scale(1.1);
+      z-index: 10;
+      position: relative;
+    }
+
+    /* Modal styles */
+    #image-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    #image-modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+    #image-modal.close-area {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-container">
+    <img src="pp.jpg" alt="Profile Photo" class="profile-photo">
+  </div>
+  <div class="toggle-theme" onclick="toggleTheme()">
+    <i class="fas fa-sun" id="theme-icon"></i>
+  </div>
+  <header>
+    <h1>My Digital Portfolio</h1>
+    <p>Web Developer | Designer | Tech Enthusiast</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#interests">Interests</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#project-gallery">Project Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-content">
+      <p>Hello! I'm Omkar Vairagkar, an aspiring full-stack developer with expertise in modern web technologies. I want to specialize in creating responsive, accessible, and performant web applications.</p>
+      <p>My Major Skills Include:</p>
+      <div class="skills-container">
+        <div class="skill-card">
+          <div class="skill-icon">🖥️</div>
+          <h3>HTML/CSS</h3>
+          <p>Advanced</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">💻</div>
+          <h3>C & C++</h3>
+          <p>Advanced</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🐍</div>
+          <h3>Python</h3>
+          <p>Advanced</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📜</div>
+          <h3>JavaScript</h3>
+          <p>Proficient</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">⚛️</div>
+          <h3>React</h3>
+          <p>Proficient</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🖥️</div>
+          <h3>Node.js</h3>
+          <p>Intermediate</p>
+        </div>
+      </div>
+      <button class="read-more" onclick="toggleReadMore('about-more')">Read More</button>
+      <div id="about-more" class="more-content" style="display: none;">
+        <p>I will be graduating with honors in Computer Science and I am working on projects ranging from small business websites to enterprise applications. My approach combines technical excellence with creative problem-solving.</p>
+        <p>When I'm not coding, I enjoy contributing to open-source projects and staying updated with the latest web technologies.</p>
+      </div>
+    </div>
+  </section>
+
+<section id="projects" class="projects-wrapper">
+    <h2>Projects</h2>
+    <div class="projects-container">
+      <div class="project-card" onclick="showProjectDetails('project1')">
+        <h3>Datathon Competition Portal</h3>
+        <p>A modern landing page with real-time updates and participant dashboard.</p>
+        <div class="project-tech">
+          <span class="tech-tag">HTML</span>
+          <span class="tech-tag">CSS</span>
+          <span class="tech-tag">JS</span>
+        </div>
+        <div id="project1" class="project-details" style="display: none;">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Responsive design for all devices</li>
+            <li>Real-time leaderboard updates</li>
+            <li>Participant registration system</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="project-card" onclick="showProjectDetails('project2')">
+        <h3>Interactive Portfolio Builder</h3>
+        <p>A dynamic portfolio generator with customizable templates.</p>
+        <div class="project-tech">
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Node.js</span>
+        </div>
+        <div id="project2" class="project-details" style="display: none;">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Drag-and-drop interface</li>
+            <li>Multiple theme options</li>
+            <li>PDF export functionality</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="project-card" onclick="showProjectDetails('project3')">
+        <h3>Emotion Recognition System</h3>
+        <p>AI-powered facial emotion detection using webcam input.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">TensorFlow</span>
+          <span class="tech-tag">Flask</span>
+        </div>
+        <div id="project3" class="project-details" style="display: none;">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Real-time emotion analysis</li>
+            <li>Multi-face detection</li>
+            <li>Emotion trend visualization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-container">
+      <div class="skill-card">
+        <h3>Frontend</h3>
+        <p>HTML, CSS, JavaScript</p>
+      </div>
+      <div class="skill-card">
+        <h3>Backend</h3>
+        <p>Not any till now</p>
+      </div>
+      <div class="skill-card">
+        <h3>Tools</h3>
+        <p>Git, GitHub, VS Code</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="education-list">
+      <div class="education">
+        <h3>MIT Academy of Engineering</h3>
+        <p>Bachelor of Technology in Computer Science</p>
+        <p>2024 - Present | CGPA: 8.3</p>
+      </div>
+      <div class="education">
+        <h3>Higher Secondary (12th Grade)</h3>
+        <p>Science Stream (PCM)</p>
+        <p>2022 - 2024 | Percentile: 94%</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <h2>Interests</h2>
+    <div class="interests">
+      <div class="interest">
+        <div class="interest-icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Building modern, responsive web applications</p>
+      </div>
+      <div class="interest">
+        <div class="interest-icon">🤖</div>
+        <h3>AI/ML</h3>
+        <p>Exploring machine learning applications</p>
+      </div>
+      <div class="interest">
+        <div class="interest-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>Creating intuitive user experiences</p>
+      </div>
+      <div class="interest">
+        <div class="interest-icon">🌐</div>
+        <h3>Open Source</h3>
+        <p>Contributing to community projects</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Work Experience</h2>
+    <div class="experience-list">
+      <div class="experience-item">
+        <h3>Freelance Web Developer</h3>
+        <p>Self-Employed | 2024-Present</p>
+        <ul>
+          <li>Built 7+ websites for local businesses/people.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <table class="certifications-table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Title</th>
+          <th>Issued Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><img src="eds.png" alt="EDS Certification"></td>
+          <td>Advanced Web Development</td>
+          <td>April 2025</td>
+        </tr>
+        <tr>
+          <td><img src="pythonbasic.png" alt="Python basics Certification"></td>
+          <td>Python Specialist</td>
+          <td>March 2025</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="project-gallery">
+    <h2>Project Gallery</h2>
+    <table class="gallery-table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><img src="project1.png" alt="Project 1 Screenshot"></td>
+          <td>Datathon Competition Portal</td>
+        </tr>
+        <tr>
+          <td><img src="project2.png" alt="Project 2 Screenshot"></td>
+          <td>Interactive Portfolio Builder</td>
+        </tr>
+        <tr>
+          <td><img src="project3.png" alt="Project 3 Screenshot"></td>
+          <td>Emotion Recognition System</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    // Modal element creation
+    const modal = document.createElement('div');
+    modal.id = 'image-modal';
+    modal.style.display = 'none';
+    modal.style.position = 'fixed';
+    modal.style.zIndex = '1000';
+    modal.style.left = '0';
+    modal.style.top = '0';
+    modal.style.width = '100vw';
+    modal.style.height = '100vh';
+    modal.style.backgroundColor = 'rgba(0,0,0,0.8)';
+    modal.style.justifyContent = 'center';
+    modal.style.alignItems = 'center';
+    modal.style.display = 'flex';
+
+    const modalImg = document.createElement('img');
+    modal.appendChild(modalImg);
+
+    document.body.appendChild(modal);
+
+    // Close modal on click outside image
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        modalImg.src = '';
+      }
+    });
+
+    // Add click event to all images
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('click', () => {
+        modalImg.src = img.src;
+        modal.style.display = 'flex';
+      });
+    });
+
+    function toggleTheme() {
+      const body = document.body;
+      const themeIcon = document.getElementById('theme-icon');
+      body.classList.toggle('light-mode');
+      
+      if (body.classList.contains('light-mode')) {
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+      } else {
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      }
+    }
+
+    function toggleDetails(button) {
+      const details = button.previousElementSibling;
+      if (details.style.display === 'none') {
+        details.style.display = 'block';
+        button.textContent = 'Hide Details';
+      } else {
+        details.style.display = 'none';
+        button.textContent = 'Show Details';
+      }
+    }
+
+    function toggleReadMore(id) {
+      const element = document.getElementById(id);
+      const button = element.previousElementSibling;
+      if (element.style.display === 'none') {
+        element.style.display = 'block';
+        button.textContent = 'Read Less';
+      } else {
+        element.style.display = 'none';
+        button.textContent = 'Read More';
+      }
+    }
+
+    function showProjectDetails(id) {
+      const details = document.getElementById(id);
+      details.style.display = details.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Animate skill bars on scroll
+    function animateSkills() {
+      const skills = document.querySelectorAll('.progress');
+      skills.forEach(skill => {
+        const width = skill.style.width;
+        skill.style.width = '0';
+        setTimeout(() => {
+          skill.style.width = width;
+        }, 100);
+      });
+    }
+
+    // Initialize animations when skills section is visible
+    const skillsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateSkills();
+          skillsObserver.unobserve(entry.target);
+        }
+      });
+    });
+
+    document.querySelectorAll('.skills-meter').forEach(section => {
+      skillsObserver.observe(section);
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section').forEach(section => {
+      section.style.opacity = 0;
+      section.style.transform = 'translateY(20px)';
+      section.style.transition = 'all 0.6s ease-out';
+      observer.observe(section);
+    });
+  </script>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-info">
+      <p>Email: 202401040045@mitaoe.ac.in</p>
+      <p>LinkedIn: https://www.linkedin.com/in/omkar-vairagkar-08aab2326?utm_source=share_via&utm_content=profile&utm_medium=member_android</p>
+      <p>GitHub: https://github.com/OmkarVCoder</p>
+      <p>Phone: +91 7020904090</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Omkar Vairagkar. All rights reserved.</p>
+  </footer>
+</body>
+</html>
